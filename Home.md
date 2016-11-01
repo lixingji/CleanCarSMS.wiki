@@ -25,11 +25,12 @@ id	int	用户ID
 ### 2.1.3 sl_station（站点）
 ### 2.1.4 sl_device（设备）
 ### 2.1.5 sl_money（金额）
-### 2.1.6 sl_point（积分）
-### 2.1.7 sl_order（订单）
-### 2.1.8 sl_sys_msg（系统消息）
-### 2.1.9 sl_activity（年年焕新等精品活动表）
-### 2.1.10 sl_update（app版本升级表）
+### 2.1.6 sl_recharge（充值）
+### 2.1.7 sl_point（积分）
+### 2.1.8 sl_order（订单）
+### 2.1.9 sl_sys_msg（系统消息）
+### 2.1.10 sl_activity（年年焕新等精品活动表）
+### 2.1.11 sl_update（app版本升级表）
 # 3. 安全定义
 ## 3.1 名词说明
 Token：由服务端生成的令牌，其中包含的信息有IMEI，用户ID，sessionID,有效期
@@ -45,7 +46,9 @@ md5
 端对端加密解密运算方式，待定。
 # 4. 接口定义
 所有接口的前缀都是：http://119.29.8.60/index.php/
+***
 所有接口参数的上传方式都是用post
+***
 接口返回的时候都会有result:{state,description}这种格式的数据返回。state为状态，一般情况下state=1表示成功，description表示对请求结果的描述
 ## 4.1 用户
 ### 4.1.1 登录
@@ -65,7 +68,7 @@ md5
 返回数据说明：state等于1的时候表示成功，否则失败
 
 ***
-![登陆图解](http://119.29.8.60/data/login.png)
+登陆图解：见图片4.1.1.jpg
 ### 4.1.2 注册
 接口url:Message/Login/register
 ***
