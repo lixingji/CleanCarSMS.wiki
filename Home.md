@@ -19,12 +19,17 @@ UTF-8
 ## 2.1 实体类定义
 ### 2.1.1 sl_user（用户）
 名称	类型	说明
-userId	String	用户ID
+id	int	用户ID
 
 ### 2.1.2 sl_user_detail（用户或公司详细信息）
-### 2.1.3 sl_brand（车辆品牌）
-### 2.1.4 sl_car_pieces（车件）
-### 2.1.5 sl_access_log（用户访问记录）
+### 2.1.3 sl_station（站点）
+### 2.1.4 sl_device（设备）
+### 2.1.5 sl_money（金额）
+### 2.1.6 sl_point（积分）
+### 2.1.7 sl_order（订单）
+### 2.1.8 sl_sys_msg（系统消息）
+### 2.1.9 sl_activity（年年焕新等精品活动表）
+### 2.1.10 sl_update（app版本升级表）
 # 3. 安全定义
 ## 3.1 名词说明
 Token：由服务端生成的令牌，其中包含的信息有IMEI，用户ID，sessionID,有效期
@@ -40,12 +45,15 @@ md5
 端对端加密解密运算方式，待定。
 # 4. 接口定义
 所有接口的前缀都是：http://119.29.8.60/index.php/
+所有接口参数的上传方式都是用post
+接口返回的时候都会有result:{state,description}这种格式的数据返回。state为状态，一般情况下state=1表示成功，description表示对请求结果的描述
 ## 4.1 用户
 ### 4.1.1 登录
-接口url:Message/Login/login
+接口url:Api/Login/login
 ***
-
-上传参数（必填）：username(用户名),password(密码)
+上传方式:post
+***
+上传参数（必填）：phone(手机号),imei(手机串号，唯一识别号)
 ***
 
 返回参数类型：json
