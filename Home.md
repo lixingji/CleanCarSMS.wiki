@@ -109,7 +109,7 @@ md5
 接口url:Api/User/updateUserInfo
 ***
 
-上传参数（除了说明是选填的，其他都必填）：token(令牌)，imei(手机串号), nickName(必填。昵称), avatar（头像文件，选填。用户头像）
+上传参数（除了说明是选填的，其他都必填）：token(令牌，必填)，imei(手机串号，必填), nickName(必填。昵称), avatar（头像文件，选填。用户头像）
 
 返回参数类型：json
 ***
@@ -118,12 +118,12 @@ md5
 ***
 
 返回数据说明：state等于1的时候表示成功，否则失败
-## 4.2 商店、品牌
-### 4.2.1 查询车辆品牌列表  普通游客可见
-接口url:Message/Shop/queryBrandList
+## 4.2 用户金额
+### 4.2.1 查询用户会员余额
+接口url:Api/Money/queryRestMoney
 ***
 
-上传参数（必填）：无
+上传参数（必填）：token(令牌，必填)，imei(手机串号，必填)
 ***
 
 返回参数类型：json
@@ -137,51 +137,12 @@ md5
 返回数据说明：state等于1的时候表示成功，否则失败
 ***
 ![品牌](http://119.29.8.60/data/brandlist.png)
-### 4.2.2 查询商店列表  普通游客可见
-接口url:Message/Shop/queryShopList
+## 4.3 洗车站点
+### 4.3.1 查询附件的站点
+接口url:Api/Station/queryNearStations
 ***
 
-上传参数（必填）：brandId(品牌id),type(类型。0表示全部，1表示新车件，2拆车件，3修理厂)， pageSize(每页显示条数，默认10),pageIndex(页码，从第0页开始)
-***
-
-返回参数类型：json
-***
-
-返回数据格式：{result:{state,description},data:[]} 
-***
-部分返回参数说明：品牌数据都在data里
-***
-
-返回数据说明：state等于1的时候表示成功，否则失败
-***
-![品牌](http://119.29.8.60/data/shoplist.png)
-### 4.2.3 查询商店详情  若是查修理厂的详情,需要管理员在后台给用户授权才能访问
-接口url:Message/Shop/queryShopDetail
-***
-
-上传参数（必填）：token,shopId(商店的id),address(客户端定位的地址，如广东省广州市天河区)
-***
-
-返回参数类型：json
-***
-
-返回数据格式：{result:{state,description},data:{}} 
-***
-部分返回参数说明：品牌数据都在data里,type(类型。0表示全部，1表示新车件，2拆车件，3修理厂)
-***
-
-返回数据说明：state等于1的时候表示成功，否则失败
-***
-![商店详情](http://119.29.8.60/data/shopd.png)
-***
-
-返回数据说明：state等于1的时候表示成功，否则失败
-## 4.3 统计详情记录
-### 4.3.1 查询统计列表  所有人可看
-接口url:Message/Shop/queryRecordList
-***
-
-上传参数（必填）：pageIndex(页码，从0开始)，pageSize(每页显示条数)
+上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), lng (经度，必填)，lat (纬度), pageIndex(选填。页码，从0开始，默认为0。)，pageSize(选填。每页显示条数，默认10条)
 ***
 
 返回参数类型：json
@@ -192,11 +153,11 @@ md5
 返回数据说明：id,shop_id,shop_name（店名）,count(点击总次数)
 ***
 ![列表](http://119.29.8.60/data/recordlist.png)
-### 4.3.2 查询统计记录详情  所有人可看（基于上一接口列表，查询具体某个商店的详情）
-接口url:Message/Shop/queryRecordDetail
+### 4.3.2 根据站点名称或者地名搜索洗车站点
+接口url:Api/Station/searchStations
 ***
 
-上传参数（必填）：shopId
+上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), lng (当前手机定位的经度，必填)，lat (当前手机定位的纬度), pageIndex(选填。页码，从0开始，默认为0。)，pageSize(选填。每页显示条数，默认10条)，keyword (搜索关键字，必填)
 ***
 
 返回参数类型：json
@@ -204,12 +165,12 @@ md5
 
 返回数据格式：{data,result}
 ***
-返回数据说明：count(点击总次数)，client_click_time(点击商店详情开始时间,时间戳),client_address(客户端地址)
+返回数据说明：distance为距离站点的距离
 ***
 ![详情](http://119.29.8.60/data/recordd.png)
 ## 4.4 版本升级
-### 4.4.1 查询版本是否有升级
-接口url:Message/Index/appUpdate
+### 4.4.1 查询Android版本是否有升级
+接口url:Api/Login/appAndroidUpdate
 ***
 
 上传参数（必填）：无
@@ -226,9 +187,27 @@ md5
 返回数据说明：无
 ***
 ![详情](http://119.29.8.60/data/version.png)
-## 4.5 收藏
-### 4.5.1 收藏档口或者修理厂
-接口url:Message/Shop/collectShop
+### 4.4.2 查询IOS版本是否有升级
+接口url:Api/Login/appIOSUpdate
+***
+
+上传参数（必填）：无
+***
+
+返回参数类型：json
+***
+
+返回数据格式：{版本信息} 
+***
+部分返回参数说明：versioncode内部版本号（如1），versionname（外部版本号，如V1.0）,downloadurl(软件下载地址),updatelog(更新日志)，coverversion（强制覆盖更新版本号，强制覆盖该版本之前的所有版本）
+***
+
+返回数据说明：无
+***
+![详情](http://119.29.8.60/data/version.png)
+## 4.5 订单
+### 4.5.1 提交订单
+接口url:Api/Order/postOrder
 ***
 
 上传参数（必填）：token(用户已登录就要上传), imei（手机串号,必填）, shopId（商店id，必填）
@@ -271,34 +250,3 @@ md5
 ***
 返回数据说明：无
 ***
-## 5 统计
-### 5.1 上传拨打电话记录 (用户拨打电话时，同时上传记录)
-接口url:Message/Index/postCallPhone
-***
-
-上传参数（必填）：shopId（商店id，必填）
-***
-
-返回参数类型：json
-***
-
-返回数据格式：{result，data}
-***
-返回数据说明：无
-***
-![详情](http://119.29.8.60/data/postcall.png)
-### 5.2 上传每台手机的imei，以统计安装量
-接口url:Message/Index/postImei
-***
-
-上传参数（必填）：imei（手机串号）
-***
-
-返回参数类型：json
-***
-
-返回数据格式：{result，data}
-***
-返回数据说明：无
-***
-![详情](http://119.29.8.60/data/postImei.png)
