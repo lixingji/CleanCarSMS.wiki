@@ -168,6 +168,21 @@ md5
 返回数据说明：distance为距离站点的距离
 ***
 ![详情](http://119.29.8.60/data/recordd.png)
+### 4.3.3 查询当前站点所有洗车位的设备是否空闲的状态
+接口url:Api/Station/queryDeviceState
+***
+
+上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), stationId (站点id,必填)
+***
+
+返回参数类型：json
+***
+
+返回数据格式：{data,result}
+***
+返回数据说明：无
+***
+![详情](http://119.29.8.60/data/recordd.png)
 ## 4.4 版本升级
 ### 4.4.1 查询Android版本是否有升级
 接口url:Api/Login/appAndroidUpdate
@@ -209,14 +224,14 @@ md5
 ### 4.5.1 提交订单
 接口url:Api/Order/postOrder
 ***
-
-上传参数（必填）：token(用户已登录就要上传), imei（手机串号,必填）, shopId（商店id，必填）
+90
+上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), stationId (站点id,查询站点信息的时候拿到的id),deviceNo (洗车设备的编号)，water （订单套餐中选择开启水枪时值为1，不开启为0），cleaner（订单套餐中选择开启清洁剂时值为1，不开启为0），sweeper（同上，吸尘器的开启状态），spinDrier（同上，脱水机的开启状态），O3（同上，臭氧的开启状态）
 ***
 
 返回参数类型：json
 ***
 
-返回数据格式：{result}
+返回数据格式：{result{state，description}}    state=1表示开机成功，不为1则是非会员需要支付才能开机等的原因。
 ***
 返回数据说明：无
 ***
