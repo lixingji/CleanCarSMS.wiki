@@ -236,11 +236,11 @@ md5
 返回数据说明： state=1表示开机成功，不为1则是非会员需要支付才能开机等的原因。
 ***
 ![详情](http://119.29.8.60/data/collectshop.png)
-### 4.5.2 收藏店铺列表
-接口url:Message/Shop/queryCollectList
+### 4.5.2 查询用户订单列表
+接口url:Api/Order/queryCollectList
 ***
 
-上传参数（必填）：token(用户已登录就要上传), imei（手机串号，必填）
+上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), pageIndex(页码，从0开始，即传0的时候表示第一页，默认为0。选填)，pageSize（每页返回的数据条数，默认10条，选填）
 ***
 
 返回参数类型：json
@@ -251,11 +251,11 @@ md5
 返回数据说明：无
 ***
 ![详情](http://119.29.8.60/data/collectlist.png)
-### 4.5.3 取消收藏店铺
-接口url:Message/Shop/cancelCollectShop
+### 4.5.3 根据订单号查询订单详情
+接口url:Api/Order/queryOrderDetailByOrderNo
 ***
 
-上传参数（必填）：token(登陆令牌), imei（手机串号，必填），shopId(商店id,必填)
+上传参数（必填）：token(登陆令牌), imei（手机串号，必填），orderNo(订单号,必填)
 ***
 
 返回参数类型：json
