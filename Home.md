@@ -68,7 +68,7 @@ md5
 返回数据说明：state等于1的时候表示成功，否则失败
 
 ***
-登陆图解：见图片4.1.1.jpg
+![图解](http://119.29.8.60/data/iw_login.png)
 
 ### 4.1.2 获取验证码
 接口url:Api/Login/getValidateCode
@@ -87,6 +87,7 @@ md5
 
 
 ***
+![图解](http://119.29.8.60/data/iw_code.png)
 ### 4.1.3 注册
 接口url:Api/Login/register
 ***
