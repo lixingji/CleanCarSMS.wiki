@@ -237,7 +237,7 @@ md5
 ***
 ![详情](http://119.29.8.60/data/collectshop.png)
 ### 4.5.2 查询用户订单列表
-接口url:Api/Order/queryCollectList
+接口url:Api/Order/queryOrderList
 ***
 
 上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), pageIndex(页码，从0开始，即传0的时候表示第一页，默认为0。选填)，pageSize（每页返回的数据条数，默认10条，选填）
