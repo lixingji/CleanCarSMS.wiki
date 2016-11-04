@@ -69,7 +69,25 @@ md5
 
 ***
 登陆图解：见图片4.1.1.jpg
-### 4.1.2 注册
+
+### 4.1.2 获取验证码
+接口url:Api/Login/getValidateCode
+***
+
+上传参数：phone(手机号 必填)
+***
+
+返回参数类型：json
+***
+
+返回数据格式：{result:{state,description},data:{code}} 
+***
+
+返回数据说明：state等于1的时候表示成功，否则失败
+
+
+***
+### 4.1.3 注册
 接口url:Api/Login/register
 ***
 
@@ -87,7 +105,7 @@ md5
 
 ***
 ![注册图解](http://119.29.8.60/data/register.png)
-### 4.1.3 更新用户信息(此接口没有用上)
+### 4.1.4 更新用户信息(此接口没有用上)
 接口url:Api/User/updateUserInfo
 ***
 
@@ -97,38 +115,6 @@ md5
 ***
 
 返回数据格式：{result:{state,description}} 
-***
-
-返回数据说明：state等于1的时候表示成功，否则失败
-### 4.1.4 修改用户密码
-接口url:Message/Login/modifyPsw
-***
-
-上传参数（必填）：token(令牌)，oldPsw(旧密码),newPsw(新密码)
-***
-
-返回参数类型：json
-***
-
-返回数据格式：{result:{state,description}} 
-***
-
-返回数据说明：state等于1的时候表示成功，否则失败
-***
-![修改密码](http://119.29.8.60/data/modifyPsw.png)
-### 4.1.5 查询用户详情（此接口没有用到）
-接口url:Message/Login/queryUserInfo
-***
-
-上传参数（必填）：token(令牌)
-***
-
-返回参数类型：json
-***
-
-返回数据格式：{result:{state,description},data:{}} 
-***
-部分返回参数说明：avatar头像，signature个性签名,role角色（0普通用户，1修理厂，2汽配档口,3管理员）,lastLoginIp(最后一次登录ip)
 ***
 
 返回数据说明：state等于1的时候表示成功，否则失败
