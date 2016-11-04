@@ -150,7 +150,7 @@ md5
 
 返回数据格式：{data,result}
 ***
-返回数据说明：id,shop_id,shop_name（店名）,count(点击总次数)
+返回数据说明：state等于1的时候表示成功，否则失败
 ***
 ![列表](http://119.29.8.60/data/recordlist.png)
 ### 4.3.2 根据站点名称或者地名搜索洗车站点
@@ -231,9 +231,9 @@ md5
 返回参数类型：json
 ***
 
-返回数据格式：{result{state，description}}    state=1表示开机成功，不为1则是非会员需要支付才能开机等的原因。
+返回数据格式：{result{state，description}}   
 ***
-返回数据说明：无
+返回数据说明： state=1表示开机成功，不为1则是非会员需要支付才能开机等的原因。
 ***
 ![详情](http://119.29.8.60/data/collectshop.png)
 ### 4.5.2 收藏店铺列表
