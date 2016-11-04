@@ -119,6 +119,7 @@ md5
 ***
 
 返回数据说明：state等于1的时候表示成功，否则失败
+![图解](http://119.29.8.60/data/iw_updateUser.png)
 ## 4.2 用户金额
 ### 4.2.1 查询用户会员余额
 接口url:Api/Money/queryRestMoney
@@ -137,7 +138,7 @@ md5
 
 返回数据说明：state等于1的时候表示成功，否则失败
 ***
-![品牌](http://119.29.8.60/data/brandlist.png)
+![图解](http://119.29.8.60/data/iw_money.png)
 ## 4.3 洗车站点
 ### 4.3.1 查询附近的站点
 接口url:Api/Station/queryNearStations
