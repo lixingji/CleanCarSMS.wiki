@@ -1,7 +1,7 @@
 # IWash云洗接口文档
 ***
 
-后台管理登录页：http://119.29.8.60/index.php/Admin/Index/index
+后台管理登录页：http://119.29.8.60
 
 ***
 
