@@ -138,7 +138,7 @@ md5
 ***
 ![品牌](http://119.29.8.60/data/brandlist.png)
 ## 4.3 洗车站点
-### 4.3.1 查询附件的站点
+### 4.3.1 查询附近的站点
 接口url:Api/Station/queryNearStations
 ***
 
