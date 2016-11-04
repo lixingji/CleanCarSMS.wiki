@@ -105,7 +105,7 @@ md5
 
 ***
 ![注册图解](http://119.29.8.60/data/register.png)
-### 4.1.4 更新用户信息(此接口没有用上)
+### 4.1.4 更新用户信息
 接口url:Api/User/updateUserInfo
 ***
 
