@@ -62,7 +62,7 @@ md5
 返回参数类型：json
 ***
 
-返回数据格式：{result:{state,description},data:{token}} 
+返回数据格式：{result:{state,description},data:{}} 
 ***
 
 返回数据说明：state等于1的时候表示成功，否则失败
@@ -70,16 +70,16 @@ md5
 ***
 登陆图解：见图片4.1.1.jpg
 ### 4.1.2 注册
-接口url:Message/Login/register
+接口url:Api/Login/register
 ***
 
-上传参数（必填）：username(用户名),password(密码),role（角色 0普通用户，1修理厂，2汽配档口）
+上传参数：phone(手机号 必填),code(验证码 必填),imei（绑定的手机串号 必填），nickName（用户昵称，选填。不填就默认为云洗用户）
 ***
 
 返回参数类型：json
 ***
 
-返回数据格式：{result:{state,description},data:{token}} 
+返回数据格式：{result:{state,description},data:{}} 
 ***
 
 返回数据说明：state等于1的时候表示成功，否则失败
@@ -88,11 +88,10 @@ md5
 ***
 ![注册图解](http://119.29.8.60/data/register.png)
 ### 4.1.3 更新用户信息(此接口没有用上)
-接口url:Message/Login/updateUserInfo
+接口url:Api/User/updateUserInfo
 ***
 
-上传参数（除了说明是选填的，其他都必填）：token(令牌)，nickName(选填。昵称),trueName(选填。真实姓名),avatar（选填。用户头像），gender(选填。性别)，age(选填。年龄)，signature（选填。个性签名），phone(选填。手机号)
-***
+上传参数（除了说明是选填的，其他都必填）：token(令牌)，imei(手机串号), nickName(必填。昵称), avatar（头像文件，选填。用户头像）
 
 返回参数类型：json
 ***
