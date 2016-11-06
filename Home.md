@@ -184,7 +184,7 @@ md5
 ***
 返回数据说明：无
 ***
-![详情](http://119.29.8.60/data/recordd.png)
+![详情](http://119.29.8.60/data/iw_deviceState.png)
 ## 4.4 版本升级
 ### 4.4.1 查询Android版本是否有升级
 接口url:Api/Login/appAndroidUpdate
