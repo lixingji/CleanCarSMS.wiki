@@ -154,7 +154,7 @@ md5
 ***
 返回数据说明：state等于1的时候表示成功，否则失败
 ***
-![列表](http://119.29.8.60/data/recordlist.png)
+![列表](http://119.29.8.60/data/iw_nearStation.png)
 ### 4.3.2 根据站点名称或者地名搜索洗车站点
 接口url:Api/Station/searchStations
 ***
