@@ -226,7 +226,6 @@ md5
 ### 4.5.1 提交订单
 接口url:Api/Order/postOrder
 ***
-90
 上传参数（必填）：token(令牌，必填)，imei(手机串号，必填), stationId (站点id,查询站点信息的时候拿到的id),deviceNo (洗车设备的编号)，water （订单套餐中选择开启水枪时值为1，不开启为0），cleaner（订单套餐中选择开启清洁剂时值为1，不开启为0），sweeper（同上，吸尘器的开启状态），spinDrier（同上，脱水机的开启状态），O3（同上，臭氧的开启状态）
 ***
 
@@ -237,7 +236,7 @@ md5
 ***
 返回数据说明： state=1表示开机成功，不为1则是非会员需要支付才能开机等的原因。
 ***
-![详情](http://119.29.8.60/data/collectshop.png)
+![详情](http://119.29.8.60/data/iw_postOrder.png)
 ### 4.5.2 查询用户订单列表
 接口url:Api/Order/queryOrderList
 ***
