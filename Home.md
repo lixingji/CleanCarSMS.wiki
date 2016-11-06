@@ -169,7 +169,7 @@ md5
 ***
 返回数据说明：distance为距离站点的距离
 ***
-![详情](http://119.29.8.60/data/recordd.png)
+![详情](http://119.29.8.60/data/iw_keyword.png)
 ### 4.3.3 查询当前站点所有洗车位的设备是否空闲的状态
 接口url:Api/Station/queryDeviceState
 ***
